@@ -1,26 +1,113 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FWI Prediction</title>
+    <style>
+        /* General Body Styles */
+        body {
+            background: linear-gradient(135deg, #1f2833, #0a0e14);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #c5c6c7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* Container for the form */
+        .login {
+            width: 90%;
+            max-width: 400px;
+            padding: 40px;
+            background: rgba(31, 40, 51, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        /* Heading styles */
+        h1 {
+            font-size: 2.5em;
+            color: #66fcf1;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        h2 {
+            margin-top: 30px;
+            font-size: 1.2em;
+            color: #45a29e;
+            word-break: break-all;
+        }
+
+        /* Form input styles */
+        input[type="text"] {
+            width: calc(100% - 20px);
+            padding: 12px;
+            margin-bottom: 15px;
+            border: none;
+            background: rgba(69, 162, 158, 0.2);
+            border-radius: 8px;
+            color: #c5c6c7;
+            font-size: 1em;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            background: rgba(69, 162, 158, 0.4);
+            transform: scale(1.02);
+        }
+
+        /* Placeholder text color */
+        ::placeholder {
+            color: #8c9096;
+            opacity: 1;
+        }
+
+        /* Submit button styles */
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            background: #66fcf1;
+            color: #0b0c10;
+            font-size: 1.2em;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        button:hover {
+            background: #45a29e;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
 <body>
     <div class="login">
-       <h1>FWI Prediction</h1>
-   
-        <!-- Main Input For Receiving Query to our ML -->
-       <form action="{{ url_for('predict_datapoint')}}" method="post">
-         <input type="text" name="Temperature" placeholder="Temperature" required="required" /><br>
-           <input type="text" name="RH" placeholder="RH" required="required" /><br>
-           <input type="text" name="Ws" placeholder="Ws" required="required" /><br>
-           <input type="text" name="Rain" placeholder="Rain" required="required" /><br>
-           <input type="text" name="FFMC" placeholder="FFMC" required="required" /><br>
-           <input type="text" name="DMC" placeholder="DMC" required="required" /><br>
-           <input type="text" name="ISI" placeholder="ISI" required="required" /><br>
-           <input type="text" name="Classes" placeholder="Classes" required="required" /><br>
-           <input type="text" name="Region" placeholder="Region" required="required" /><br>
-   
-   
-   
-           <button type="submit" class="btn btn-primary btn-block btn-large">Predict</button>
-       </form>
-    <h2>
-       THE FWI prediction is {{result}}
-    </h2>
-   <body>
+        <h1>FWI Prediction</h1>
+
+        <form action="{{ url_for('predict_datapoint') }}" method="post">
+            <input type="text" name="Temperature" placeholder="Temperature" required />
+            <input type="text" name="RH" placeholder="RH" required />
+            <input type="text" name="Ws" placeholder="Ws" required />
+            <input type="text" name="Rain" placeholder="Rain" required />
+            <input type="text" name="FFMC" placeholder="FFMC" required />
+            <input type="text" name="DMC" placeholder="DMC" required />
+            <input type="text" name="ISI" placeholder="ISI" required />
+            <input type="text" name="Classes" placeholder="Classes" required />
+            <input type="text" name="Region" placeholder="Region" required />
+
+            <button type="submit" class="btn btn-primary btn-block btn-large">Predict</button>
+        </form>
+
+        <h2>The FWI prediction is {{result}}</h2>
+    </div>
+</body>
 </html>
